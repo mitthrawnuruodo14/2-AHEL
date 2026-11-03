@@ -1,13 +1,11 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
 int main(void) 
 {   
-    
-    int liste[] = {10,11,12,13,};
-    for (int i = 0 ; i < sizeof(liste)/sizeof(liste[0]) ; i++) {
-        printf("%d\n",liste[i]);
-    }
+    char txt[100] = "Hallo Welt\n";
+    scanf("%s",txt);
+    FILE *fp = fopen("Testtext.txt","a");
+    fprintf(fp,"%s",txt);
+    fclose(fp);  
 
             
     return 0;
