@@ -1,19 +1,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int strlen(char *wort) {
+int mein_strlen(char *wort) {
+
     int sz = 0;
     for (; wort[sz] != '\0'; sz++)
         ;
     return sz;
 }
 
+struct HangmanWord {
+    char *secret;
+    char *guessed;
+};
+
 void dump(char *wort) {
     for (int i = 0; wort[i] != '\0'; i++) {
         printf("%c ", wort[i]);
     }
     printf("\n");
-}
+};
 
 int is_upper(char c) {
     return c >= 'A' && c <= 'Z';
@@ -35,12 +41,12 @@ char normalize(char c) {
 
 
 
-int check(char *wort1, char *wort2, char c) {
-    if (strlen(wort1) == 0 || strlen(wort1) != strlen(wort2))
+int check(struct HangmanWord *hw, char c) {
+    if (mein_strlen(hw->secret) == 0 || mein_strlen(hw->secret) != mein_strlen(hw->guessed))
         return -1;
-    for (int i = 0; wort1[i] != '\0'; i++) {
-        if (wort1[i] == c) {
-            wort2[i] = c;
+    for (int i = 0; hw->secret[i] != '\0'; i++) {
+        if (hw->secret[i] == c) {
+            hw->guessed[i] = c;
         }
     }
     return 0;
@@ -57,12 +63,17 @@ char* init(int sz, char c) {
 
 int main() {
     char *wort1 = "WORT";
-    char *wort2 = init(strlen(wort1), '?');
+    char *wort2 = init(mein_strlen(wort1), '?');
 
+    struct HangmanWord hw ={
+        .secret = "REDBULL4EVER",
+        .guessed = init(mein_strlen("REDBULL4EVER"),'?')
+    } ;
+
+    dump(hw.guessed);
+    check(&hw, 'O');
     dump(wort2);
-    check(wort1, wort2, 'O');
-    dump(wort2);
-    check(wort1, wort2, 'X');
+    check(&hw, 'X');
     dump(wort2);
 
     free(wort2);
