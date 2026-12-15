@@ -1,52 +1,52 @@
 #include <stdio.h>
-int strcmp(const char word1[], const char word2[]) {
-        int diff = 0;
-        for (int  i = 0; word1[i] != '\0' || diff == 0; i++, diff = word1[i] - word2[i]) {
-                return diff;
-        }
+void menu()
+{
+    char input[1];
+    printf("----------------------------------\n");
+    printf("Willkommen zum Kontaktmanager!\n");
+    printf("----------------------------------\n");
+    printf("1. Kontakt hinzufügen\n");
+    printf("2. Kontakt suchen\n");
+    printf("3. Kontakt löschen\n");
+    printf("4. Übersicht anzeigen\n");
+    printf("5. Beenden\n");
+    printf("----------------------------------\n");
+    printf("Bitte wählen Sie eine Option: ");
+    scanf("%c", input);
+    if (*input == '1') {
+        add_kontakt();
+    } else if (*input == '2') {
+        find_kontakt();
+    } else if (*input == '3') {
+        delete_kontakt();
+    } else if (*input == '4') {
+        open_overview();
+    } else if (*input == '5') {
+        printf("Programm wird beendet.\n");
+        return;
+    } else {
+        printf("Ungültige Eingabe. Bitte versuchen Sie es erneut.\n");
+        menu(); 
     }
-
-int main() {
-    const char secret[] = "geheim";
-    //#########################
-    char guess;
-    const int len = sizeof(secret)-1;
-    char guessed[len];
-    int hits = 0;
-    //varibale initialisieren: _ _ _ _ _ _
-    printf("Das Wort hat %d Buchstaben\n", len);
-    for (int i = 0; i < len; i++) {
-        guessed[i] = '_';
-    }
-    int fails = 0;
-
-    while (fails < 5) {
-        printf("Rate eine Buchstaben: ");
-        if(scanf("%c\n", &guess) !=1) {
-            printf("Keine Eingabe");
-            return 1;
-        }
-        fails +=(hits == 0);
-        
-        int hits = 0;
-        for (int i = 0; i < len ; i++) {
-            if (guess == secret[i]){
-                hits++;
-                guessed[i] = guess;
-                
-            }}
-    for (int i = 0; i < len; i++) {
-        printf("%c ", guessed[i]);
-    }
-    printf("Treffer:%d\n", hits);
-    //########################
-    }
-    return 0;
 }
 
+int main()
+{
+    menu();
+    return 0;
+}
+// kleines Computerprogramm
 
-
-// wie funktioniert gcc
-//nicht flags auswendig lernen
-//Programmieren/Github/Datentypen/schleifen/ifs/usw 
-//Basic Speicehrmanagment (Aufbau vdes Speicerhs, Addressen, Pointer,address-of,deference,kein malloc and free
+// WICHTIGE spezifizierung des Auftrags
+// Vornamen, den Nachnamen und die E-Mail-Adresse hinterlegen 
+// Soll ohne beenden funktionieren
+// SUchfunktion und Übersicht
+// Überblick über sämtliche bisher erfassten Kontakte verschaffen
+// dargestellt vernünftig lesen kann. 
+// Meistens suche ich allerdings nach einer bestimmten Person. 
+// denselben Vor- und Nachnamen  anhand seiner E-Mail-Adresse finden zu können. 
+// nicht passieren, dass ich versehentlich zwei Kontakte mit derselben E-Mail-Adresse anlege.
+// Mann soll einzelne daten ersetzen können
+// KOntakte Löschen
+// Bei eingabe fehlern soll es eine für denn Kunden Lesbare fehlermeldung geben ohne das das Programm abstürtzt
+// Übersicht
