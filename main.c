@@ -1,7 +1,39 @@
 #include <stdio.h>
+
+struct Kontakt {
+    char vorname[50];
+    char nachname[50];
+    char email[100];
+};
+
+void add_kontakt(struct Kontakt *kontakte, int *anzahl_kontakte) 
+{
+    struct Kontakt neuer_kontakt;
+    // Funktion zum Hinzufügen eines Kontakts
+}
+
+void find_kontakt(struct Kontakt *kontakte, int anzahl_kontakte) 
+{
+    // Funktion zum Suchen eines Kontakts
+}
+
+void delete_kontakt(struct Kontakt *kontakte, int *anzahl_kontakte) 
+
+{
+    // Funktion zum Löschen eines Kontakts
+}
+
+int input()
+{
+    int input;
+    scanf("%i", &input);
+    return input;
+}
+
+
 void menu()
 {
-    char input[1];
+    int input;
     printf("----------------------------------\n");
     printf("Willkommen zum Kontaktmanager!\n");
     printf("----------------------------------\n");
@@ -12,16 +44,16 @@ void menu()
     printf("5. Beenden\n");
     printf("----------------------------------\n");
     printf("Bitte wählen Sie eine Option: ");
-    scanf("%c", input);
-    if (*input == '1') {
+    input = input();
+    if (input == 1) {
         add_kontakt();
-    } else if (*input == '2') {
+    } else if (input == 2) {
         find_kontakt();
-    } else if (*input == '3') {
+    } else if (input == 3) {
         delete_kontakt();
-    } else if (*input == '4') {
+    } else if (input == 4) {
         open_overview();
-    } else if (*input == '5') {
+    } else if (input == 5) {
         printf("Programm wird beendet.\n");
         return;
     } else {
@@ -33,6 +65,7 @@ void menu()
 int main()
 {
     menu();
+    struct Kontakt kontakte = malloc(sizeof(struct Kontakt) * 1);
     return 0;
 }
 // kleines Computerprogramm
